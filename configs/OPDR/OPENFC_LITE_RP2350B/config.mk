@@ -1,4 +1,5 @@
 # RP2354: 2 MB in-package flash
+TARGET_FLASH_SIZE = 2048
 PICO_FLASH_DEFINES = \
                    -DPICO_FLASH_SPI_CLKDIV=2 \
                    -DPICO_FLASH_SIZE_BYTES=2097152 \

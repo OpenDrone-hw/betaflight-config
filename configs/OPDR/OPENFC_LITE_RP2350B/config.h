@@ -25,28 +25,29 @@
 #define BOARD_NAME           OPENFC_LITE_RP2350B
 #define MANUFACTURER_ID      OPDR
 
-// UART0: digital VTX connector and TX1/RX1 pads
+// UART0: digital VTX connector
 #define UART0_TX_PIN         PA0
 #define UART0_RX_PIN         PA1
 #define MSP_DISPLAYPORT_UART SERIAL_PORT_UART0
 
-// UART1: receiver, TX2/RX2 pads
+// UART1: receiver
 #define UART1_TX_PIN         PA22
 #define UART1_RX_PIN         PA21
 #define DEFAULT_RX_FEATURE   FEATURE_RX_SERIAL
 #define SERIALRX_PROVIDER    SERIALRX_CRSF
 #define SERIALRX_UART        SERIAL_PORT_UART1
 
-// PIO UART0: TX3/RX3 pads
+// PIO UART0: receiver connector
 #define PIOUART0_TX_PIN      PA2
 #define PIOUART0_RX_PIN      PA3
 
-// PIO UART1: GPS connector, shares RX with the ESC connector telemetry pin
+// PIO UART1: peripheral connector, RX shared with the ESC connector telemetry pin
 #define PIOUART1_TX_PIN      PA26
 #define PIOUART1_RX_PIN      PA27
 
 #define I2C0_SDA_PIN         PA16
 #define I2C0_SCL_PIN         PA17
+#define MAG_I2C_INSTANCE     I2CDEV_0
 
 // Analog OSD
 #define ENABLE_FB_OSD        1
@@ -72,8 +73,8 @@
 #define USE_ACCGYRO_BMI270
 #define USE_GYRO_SPI_ICM42688P
 #define USE_ACC_SPI_ICM42688P
-#define USE_ACCGYRO_ICM45686
 #define ENABLE_BMI270_ALIGN_AS_ICM 1
+#define GYRO_1_ALIGN         CW90_DEG
 #define USE_GYRO_CLKIN
 #define SPI0_SCK_PIN         PA18
 #define SPI0_SDO_PIN         PA19
@@ -109,5 +110,6 @@
 #define ADC_RSSI_PIN         PA45
 #define ADC_EXTERNAL1_PIN    PA47
 #define DEFAULT_VOLTAGE_METER_SOURCE  VOLTAGE_METER_ADC
+#define DEFAULT_VOLTAGE_METER_SCALE   110 // 100k/10k divider; the PICO platform default is 100
 #define DEFAULT_CURRENT_METER_SOURCE  CURRENT_METER_ADC
 #define DEFAULT_CURRENT_METER_SCALE   100

@@ -37,12 +37,13 @@
 #define SERIALRX_PROVIDER    SERIALRX_CRSF
 #define SERIALRX_UART        SERIAL_PORT_UART1
 
-// PIO UART0: GPS pads, shares RX with the ESC connector telemetry pin
+// PIO UART0: RX shared with the ESC connector telemetry pin
 #define PIOUART0_TX_PIN      PA2
 #define PIOUART0_RX_PIN      PA3
 
 #define I2C0_SDA_PIN         PA4
 #define I2C0_SCL_PIN         PA5
+#define MAG_I2C_INSTANCE     I2CDEV_0
 
 // The FB OSD program fills PIO2, so the WS2812 program shares PIO1 with the PIO UARTs
 #define LED_STRIP_PIN        PA8
@@ -54,8 +55,8 @@
 #define USE_ACCGYRO_BMI270
 #define USE_GYRO_SPI_ICM42688P
 #define USE_ACC_SPI_ICM42688P
-#define USE_ACCGYRO_ICM45686
 #define ENABLE_BMI270_ALIGN_AS_ICM 1
+#define GYRO_1_ALIGN         CW180_DEG
 #define SPI1_SCK_PIN         PA10
 #define SPI1_SDO_PIN         PA11
 #define SPI1_SDI_PIN         PA12
@@ -103,5 +104,6 @@
 #define ADC_CURR_PIN         PA28
 #define ADC_VBAT_PIN         PA29
 #define DEFAULT_VOLTAGE_METER_SOURCE  VOLTAGE_METER_ADC
+#define DEFAULT_VOLTAGE_METER_SCALE   110 // 100k/10k divider; the PICO platform default is 100
 #define DEFAULT_CURRENT_METER_SOURCE  CURRENT_METER_ADC
 #define DEFAULT_CURRENT_METER_SCALE   200
