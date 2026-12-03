@@ -52,7 +52,7 @@
 // no longer fits and the OSD stays blank.
 #define LED_STRIP_PIN        PA8
 #define PIO_LEDSTRIP_INDEX   1
-#define LED_STRIP_INVERTED   // pad driven by N-FET Q6 with 2.4k to 5V: inverts
+#define ENABLE_LED_STRIP_INVERSION 1 // pad driven by N-FET Q6 with 2.4k to 5V: inverts
 
 // Gyro+acc on SPI1: BMI270 fitted; the footprint also takes ICM-426xx/456xx
 #define USE_GYRO
